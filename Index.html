@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: pink;
+    height: 100vh;
+    font-family: Arial;
+    text-align: center;
+}
+
+h1 {
+    position: absolute;
+    width: 100%;
+    top: 40%;
+    color: white;
+    font-size: 40px;
+    z-index: 10;
+}
+
+.heart {
+    position: absolute;
+    top: -20px;
+    font-size: 30px;
+}
+</style>
+</head>
+<body>
+
+<h1>Ты мне нравишься ❤️<br>Давай встречаться, чудо ❤️</h1>
+
+<script>
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+
+    document.body.appendChild(heart);
+
+    let position = -20;
+
+    let fall = setInterval(() => {
+        position += 5;
+        heart.style.top = position + "px";
+
+        if (position > window.innerHeight) {
+            clearInterval(fall);
+            heart.remove();
+        }
+    }, 30);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
